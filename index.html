@@ -16,11 +16,12 @@
     --text: #2d2d3a;
     --muted: #8f8f9e;
 
-    --c1: #3b82f6; --c1-bg: #dbeafe;
-    --c2: #d97706; --c2-bg: #fef3c7;
-    --c3: #db2777; --c3-bg: #fce7f3;
-    --c4: #059669; --c4-bg: #d1fae5;
-    --c5: #7c3aed; --c5-bg: #ede9fe;
+    --c1: #e8430a; --c1-bg: #ffe8e0; /* roșu-portocaliu — rețete */
+    --c2: #3b82f6; --c2-bg: #dbeafe; /* albastru — trasee */
+    --c3: #0891b2; --c3-bg: #cffafe; /* cyan — meteo */
+    --c4: #059669; --c4-bg: #d1fae5; /* verde — criminal */
+    --c5: #92400e; --c5-bg: #fef3c7; /* maro-amber — cabane */
+    --c6: #db2777; --c6-bg: #fce7f3; /* roz — avalanșă */
   }
 
   body {
@@ -32,7 +33,7 @@
 
   /* ── HEADER ── */
   header {
-    max-width: 820px;
+    max-width: 860px;
     margin: 0 auto;
     padding: 56px 28px 0;
     display: flex;
@@ -52,7 +53,7 @@
     font-family: 'Nunito', sans-serif;
     font-weight: 800;
     font-size: 11px;
-    color: var(--c4);
+    color: var(--c2);
     box-shadow: 0 2px 8px rgba(0,0,0,0.07);
     margin-bottom: 12px;
   }
@@ -60,7 +61,7 @@
   .badge .dot {
     width: 7px; height: 7px;
     border-radius: 50%;
-    background: var(--c4);
+    background: var(--c2);
     animation: blink 2s ease-in-out infinite;
   }
 
@@ -75,7 +76,7 @@
     color: var(--dark);
   }
 
-  h1 .blue { color: var(--c1); }
+  h1 .blue { color: var(--c2); }
 
   .header-desc {
     font-size: 14.5px;
@@ -88,7 +89,7 @@
 
   /* ── GRID ── */
   .grid {
-    max-width: 820px;
+    max-width: 860px;
     margin: 40px auto 80px;
     padding: 0 28px;
     display: grid;
@@ -96,7 +97,8 @@
     gap: 16px;
   }
 
-  .grid .card:last-child {
+  /* last card centered when odd */
+  .grid .card:last-child:nth-child(odd) {
     grid-column: 1 / -1;
     max-width: calc(50% - 8px);
     justify-self: center;
@@ -122,8 +124,6 @@
     box-shadow: 0 14px 36px rgba(0,0,0,0.11), 0 0 0 1.5px rgba(0,0,0,0.05);
   }
 
-  /* make entire card clickable via JS — see onclick on div */
-
   .card::before {
     content: '';
     position: absolute;
@@ -137,6 +137,7 @@
   .c3::before { background: var(--c3); }
   .c4::before { background: var(--c4); }
   .c5::before { background: var(--c5); }
+  .c6::before { background: var(--c6); }
 
   .card-icon {
     width: 62px; height: 62px;
@@ -153,6 +154,7 @@
   .c3 .card-icon { background: var(--c3-bg); }
   .c4 .card-icon { background: var(--c4-bg); }
   .c5 .card-icon { background: var(--c5-bg); }
+  .c6 .card-icon { background: var(--c6-bg); }
 
   .card-tag {
     display: inline-block;
@@ -172,6 +174,7 @@
   .c3 .card-tag { background: var(--c3-bg); color: var(--c3); }
   .c4 .card-tag { background: var(--c4-bg); color: var(--c4); }
   .c5 .card-tag { background: var(--c5-bg); color: var(--c5); }
+  .c6 .card-tag { background: var(--c6-bg); color: var(--c6); }
 
   .card-title {
     font-family: 'Nunito', sans-serif;
@@ -216,10 +219,11 @@
   .c3 .btn { background: var(--c3); color: #fff; }
   .c4 .btn { background: var(--c4); color: #fff; }
   .c5 .btn { background: var(--c5); color: #fff; }
+  .c6 .btn { background: var(--c6); color: #fff; }
 
   /* ── FOOTER ── */
   footer {
-    max-width: 820px;
+    max-width: 860px;
     margin: 0 auto;
     padding: 20px 28px 44px;
     border-top: 2px solid #e6e1d9;
@@ -257,17 +261,18 @@
     to   { opacity: 1; transform: translateY(0); }
   }
 
-  header  { animation: up .5s ease both; }
-  .card:nth-child(1) { animation: up .45s .12s ease both; }
-  .card:nth-child(2) { animation: up .45s .20s ease both; }
-  .card:nth-child(3) { animation: up .45s .28s ease both; }
-  .card:nth-child(4) { animation: up .45s .36s ease both; }
-  .card:nth-child(5) { animation: up .45s .44s ease both; }
+  header { animation: up .5s ease both; }
+  .card:nth-child(1) { animation: up .45s .10s ease both; }
+  .card:nth-child(2) { animation: up .45s .17s ease both; }
+  .card:nth-child(3) { animation: up .45s .24s ease both; }
+  .card:nth-child(4) { animation: up .45s .31s ease both; }
+  .card:nth-child(5) { animation: up .45s .38s ease both; }
+  .card:nth-child(6) { animation: up .45s .45s ease both; }
 
   /* ── RESPONSIVE ── */
   @media (max-width: 600px) {
     .grid { grid-template-columns: 1fr; }
-    .grid .card:last-child { grid-column: auto; max-width: 100%; }
+    .grid .card:last-child:nth-child(odd) { grid-column: auto; max-width: 100%; }
     header { flex-direction: column; gap: 16px; padding: 36px 20px 0; }
     .header-desc { max-width: 100%; }
     .grid { padding: 0 20px; }
@@ -279,63 +284,79 @@
 
 <header>
   <div>
-    <div class="badge"><div class="dot"></div> 4 proiecte live, 1 WIP</div>
-    <h1>SIG <span class="blue">the Builder</span> 🛠️</h1>
+    <div class="badge"><div class="dot"></div> 5 proiecte live, 1 WIP</div>
+    <h1>SIG the <span class="blue">Builder</span> 🛠️</h1>
   </div>
   <p class="header-desc">
-    Tool-uri pentru <strong>outdoor, siguranță montană, business și cultură</strong>. Mult entuziasm, puțin somn.
+    Tool-uri indie pentru <strong>outdoor, siguranță montană, business și cultură</strong>. Multă curiozitate, puțin somn.
   </p>
 </header>
 
 <div class="grid">
 
-  <div class="card c1" onclick="window.open('https://merglamunte.ro/generator-trasee/','_blank')">
-    <div class="card-icon">🗺️</div>
-    <div class="card-tag">Live · Hiking</div>
-    <div class="card-title">Generator de trasee pe munte</div>
-    <div class="card-desc">Spui ce vrei — oras de plecare, durata drumului cu masina, dificultatea traseului, durată drumetiei — și primești trasee montane din România cu tot ce trebuie să știi. Date locale scrape-uite, geocodate și validate manual.</div>
-    <button class="btn" onclick="window.open('https://merglamunte.ro/generator-trasee/','_blank')">
+  <!-- 1. Rețete -->
+  <div class="card c1" onclick="window.open('https://retete-nu.vercel.app/','_blank')">
+    <div class="card-icon">🍝</div>
+    <div class="card-tag">Live · Food</div>
+    <div class="card-title">Salvează Rețete</div>
+    <div class="card-desc">Pui URL-ul de la un reel de pe Instagram sau un blog și îți extrage rețeta automat, după care ți-o salvează în cont. Fără screenshot-uri, fără căutări repetate.</div>
+    <button class="btn" onclick="event.stopPropagation(); window.open('https://retete-nu.vercel.app/','_blank')">
       Încearcă <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
   </div>
 
-  <div class="card c2" onclick="window.open('https://merglamunte.ro/stare-trasee/','_blank')">
-    <div class="card-icon">🥾</div>
+  <!-- 2. Generator trasee -->
+  <div class="card c2" onclick="window.open('https://merglamunte.ro/trasee/','_blank')">
+    <div class="card-icon">🗺️</div>
+    <div class="card-tag">Live · Hiking</div>
+    <div class="card-title">Generator de trasee pe munte</div>
+    <div class="card-desc">Spui ce vrei — oraș de plecare, durată drumului cu mașina, dificultatea traseului, durată drumeției — și primești trasee montane din România cu tot ce trebuie să știi. Date locale scrape-uite, geocodate și validate manual.</div>
+    <button class="btn" onclick="event.stopPropagation(); window.open('https://merglamunte.ro/trasee/','_blank')">
+      Încearcă <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+
+  <!-- 3. Meteo -->
+  <div class="card c3" onclick="window.open('https://meteo.merglamunte.ro/','_blank')">
+    <div class="card-icon">⛅</div>
     <div class="card-tag">Live · Hiking</div>
     <div class="card-title">Starea meteo a traseelor pe munte</div>
-    <div class="card-desc">Dashboard cu starea meteo a traseelor — zăpadă, gheață, accesibilitate. Agregat din surse Salvamont si Meteo (OpenWeather, ANM). Te sfatuieste daca sa mergi pe munte si ce echipament sa iei cu tine in functie de vreme.</div>
-    <button class="btn" onclick="window.open('https://merglamunte.ro/stare-trasee/','_blank')">
+    <div class="card-desc">Dashboard cu starea meteo a traseelor — zăpadă, gheață, accesibilitate. Agregat din surse Salvamont și Meteo (OpenWeather, ANM). Te sfătuiește dacă să mergi pe munte și ce echipament să iei cu tine în funcție de vreme.</div>
+    <button class="btn" onclick="event.stopPropagation(); window.open('https://meteo.merglamunte.ro/','_blank')">
       Vezi starea <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
   </div>
 
-  <div class="card c3" onclick="window.open('https://merglamunte.ro/risc-avalansa/','_blank')">
-    <div class="card-icon">❄️</div>
-    <div class="card-tag">Live · Safety</div>
-    <div class="card-title">Risc Avalanșă</div>
-    <div class="card-desc">Calculatorul Salvamont pentru aflarea riscului de avalansa pe traseul pe care vrei sa mergi.</div>
-    <button class="btn" onclick="window.open('https://merglamunte.ro/risc-avalansa/','_blank')">
-      Vezi riscul <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-  </div>
-
+  <!-- 4. Criminal of the Day -->
   <div class="card c4" onclick="window.open('https://project-37rt6.vercel.app/','_blank')">
     <div class="card-icon">🔍</div>
-    <div class="card-tag">Live · Daily · True Crime</div>
-    <div class="card-title">Criminal of the Day</div>
+    <div class="card-tag">Live · True Crime</div>
+    <div class="card-title">Serial Killer of the Day</div>
     <div class="card-desc">Un caz pe zi. Un criminal pe care istoria l-a uitat, cu narațiune audio. Fascinant și puțin neliniștitor — exact cum trebuie.</div>
-    <button class="btn" onclick="window.open('https://project-37rt6.vercel.app/','_blank')">
+    <button class="btn" onclick="event.stopPropagation(); window.open('https://project-37rt6.vercel.app/','_blank')">
       Vezi criminalul zilei <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
   </div>
 
+  <!-- Decont — WIP -->
   <div class="card c5" onclick="window.open('https://decont-umber.vercel.app/','_blank')">
     <div class="card-icon">🧾</div>
-    <div class="card-tag">Work in progress · SaaS · Finance</div>
+    <div class="card-tag">Work in progress · SaaS</div>
     <div class="card-title">Decont</div>
     <div class="card-desc">Fotografiezi bonul, AI-ul extrage datele, generezi un Excel gata de depus. Deconturi fără bătăi de cap pentru business-uri românești.</div>
-    <button class="btn" onclick="window.open('https://decont-umber.vercel.app/','_blank')">
+    <button class="btn" onclick="event.stopPropagation(); window.open('https://decont-umber.vercel.app/','_blank')">
       Încearcă <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+
+  <!-- 6. Avalanșă -->
+  <div class="card c6" onclick="window.open('https://merglamunte.ro/avalansa/','_blank')">
+    <div class="card-icon">❄️</div>
+    <div class="card-tag">Live · Safety</div>
+    <div class="card-title">Risc Avalanșă</div>
+    <div class="card-desc">Calculatorul Salvamont pentru aflarea riscului de avalanșă pe traseul pe care vrei să mergi.</div>
+    <button class="btn" onclick="event.stopPropagation(); window.open('https://merglamunte.ro/avalansa/','_blank')">
+      Vezi riscul <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
   </div>
 
@@ -344,11 +365,11 @@
 <footer>
   <div>
     <div class="footer-brand">SIG The Builder 🛠️</div>
-    <div class="footer-sub"> România · indie builder</div>
+    <div class="footer-sub">Timișoara, România · indie builder</div>
   </div>
   <div class="footer-links">
     <a href="https://merglamunte.ro" target="_blank">MergLaMunte</a>
-    <a href="https://decont-umber.vercel.app" target="_blank">Decont</a>
+    <a href="https://retete-nu.vercel.app" target="_blank">Rețete</a>
     <a href="https://project-37rt6.vercel.app" target="_blank">Criminal of the Day</a>
   </div>
 </footer>
